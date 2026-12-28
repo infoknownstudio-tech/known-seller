@@ -1,21 +1,23 @@
 
 // EDIT HERE: your WhatsApp number (like 9477XXXXXXX), product names and prices
 const WHATSAPP="94755084541";
-const PH={"buddha": ["img03.webp", "img04.webp", "img05.webp"], "lady": ["img06.webp", "img07.webp"], "pot": ["img08.webp", "img09.webp"], "potset": ["img10.webp", "img11.webp"], "girl": ["img12.webp"], "tray": ["img13.webp"], "set": ["img14.webp"]};
+const PH={"geo":["geo1.webp", "geo2.webp"],"geoset":["geoset1.webp", "geoset2.webp"],"buddha": ["img03.webp", "img04.webp", "img05.webp"], "lady": ["img06.webp", "img07.webp"], "pot": ["img08.webp", "img09.webp"], "potset": ["img10.webp", "img11.webp"], "girl": ["img12.webp"], "tray": ["img13.webp"], "set": ["img14.webp"]};
 const pr=p=>p.price?rs(p.price):"Price coming soon";
-const P=[{id:"KS-001",k:"girl",s:"Height 10 cm · Width 7.5 cm",name:"Flower Crown Shh Girl",price:0,d:"Flower crown, side braid and a finger to her lips. The top is open for a small plant or pens."},
-{id:"KS-002",k:"tray",s:"Height 2.2 cm · Width 13 cm",name:"Heart Bead Tray",price:0,d:"A heart-shaped tray with a rim of round beads."},
-{id:"KS-003",k:"set",s:"Height 11.5 cm · Width 13 cm",name:"Shh Girl with Heart Tray",price:0,d:"The flower crown girl together with the heart bead tray."},
-{id:"KS-004",k:"buddha",s:"Height 13.5 cm · Width 8 cm",name:"Meditating Buddha Statue",price:0,d:"A seated Buddha in meditation on a lotus base."},
-{id:"KS-005",k:"lady",s:"Height 10.5 cm · Width 4 cm",name:"Our Lady of Guadalupe Statue",price:0,d:"Our Lady in prayer before a sunburst, with an angel at her feet."},
-{id:"KS-006",k:"pot",s:"Height 6.5 cm · Width 8 cm",name:"Dimple Planter Pot",price:0,d:"A round pot with a dimpled surface. Plants shown are not included."},
-{id:"KS-007",k:"potset",s:"Height 7.8 cm · Width 13 cm",name:"Dimple Pot with Bead Tray",price:0,d:"The dimpled pot on a round bead tray. Plants shown are not included."}];
+const P=[{id:"KS-001",k:"girl",s:"Height 10 cm · Width 7.5 cm",name:"Flower Crown Shh Girl",price:695,d:"Flower crown, side braid and a finger to her lips. The top is open for a small plant or pens."},
+{id:"KS-002",k:"tray",s:"Height 2.2 cm · Width 13 cm",name:"Heart Bead Tray",price:595,d:"A heart-shaped tray with a rim of round beads."},
+{id:"KS-003",k:"set",s:"Height 11.5 cm · Width 13 cm",name:"Shh Girl with Heart Tray",price:895,d:"The flower crown girl together with the heart bead tray."},
+{id:"KS-004",k:"buddha",s:"Height 13.5 cm · Width 8 cm",name:"Meditating Buddha Statue",price:895,d:"A seated Buddha in meditation on a lotus base."},
+{id:"KS-005",k:"lady",s:"Height 10.5 cm · Width 4 cm",name:"Our Lady of Guadalupe Statue",price:895,d:"Our Lady in prayer before a sunburst, with an angel at her feet."},
+{id:"KS-006",k:"pot",s:"Height 6.5 cm · Width 8 cm",name:"Dimple Planter Pot",price:595,d:"A round pot with a dimpled surface. Plants shown are not included."},
+{id:"KS-007",k:"potset",s:"Height 7.8 cm · Width 13 cm",name:"Dimple Pot with Bead Tray",price:795,d:"The dimpled pot on a round bead tray. Plants shown are not included."},
+{id:"KS-008",k:"geo",s:"Height 6.5 cm · Width 8 cm",name:"Faceted Planter Pot",price:595,d:"A geometric pot with clean, flat facets."},
+{id:"KS-009",k:"geoset",s:"Height 7.8 cm · Width 13 cm",name:"Faceted Pot with Bead Tray",price:795,d:"The faceted pot together with a bead tray."}];
 const q=P.map(()=>0),$=id=>document.getElementById(id),rs=n=>"Rs. "+n.toLocaleString("en-LK");
 const step=i=>`<button data-i="${i}" data-d="-1" aria-label="Fewer">−</button><b data-q="${i}">${q[i]}</b><button data-i="${i}" data-d="1" aria-label="More">+</button>`;
 $("shop").innerHTML=P.map((p,i)=>`<article><button class="pic" data-open="${i}" aria-label="Details of ${p.name}"><img data-k="${p.k}" alt="${p.name}"></button><h3>${p.name}</h3><p class="price">${pr(p)}</p><p class="dl">Delivery charge <s>Rs. 450</s></p><small>Select item</small><div class="qty">${step(i)}</div></article>`).join("");
 let text="";
 function sum(){const n=q.reduce((a,b)=>a+b,0),s=P.reduce((a,p,i)=>a+p.price*q[i],0),off=n>=4?Math.round(s*.1):0;
-$("total").textContent=s?rs(s-off):"To be confirmed";$("offer").hidden=!n;$("por").hidden=!P.some((p,i)=>q[i]&&!p.price);$("disc").textContent=off?"10% discount: − "+rs(off):"";
+$("total").textContent=s?rs(s-off):n?"To be confirmed":"Rs. 0";$("offer").hidden=!n;$("por").hidden=!P.some((p,i)=>q[i]&&!p.price);$("disc").textContent=off?"10% discount: − "+rs(off):"";
 text="NEW ORDER - Known Seller\n"+P.map((p,i)=>q[i]?`${p.id} ${p.name} x ${q[i]} = ${p.price?rs(p.price*q[i]):"price to be confirmed"}\n`:"").join("")+(s?`Items total: ${rs(s)}\nDiscount: ${rs(off)}\nDelivery charge: Rs. 0\nService charge: to be confirmed\nTOTAL (before service charge): ${rs(s-off)}\n\nConfirm my order.`:"Delivery charge: Rs. 0\nService charge: to be confirmed\nTOTAL: to be confirmed\n\nConfirm my order.");
 if(WHATSAPP&&n)$("send").href="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(text);else $("send").removeAttribute("href");}
 function show(src){const c=$("det").querySelector("canvas");c.hidden=!!src;$("dimg").hidden=!src;if(src)$("dimg").src=src}
