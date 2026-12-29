@@ -3,27 +3,27 @@
 const WHATSAPP="94755084541";
 const PH={"geo":["geo1.webp", "geo2.webp"],"geoset":["geoset1.webp", "geoset2.webp"],"buddha": ["img03.webp", "img04.webp", "img05.webp"], "lady": ["img06.webp", "img07.webp"], "pot": ["img08.webp", "img09.webp"], "potset": ["img10.webp", "img11.webp"], "girl": ["img12.webp"], "tray": ["img13.webp"], "set": ["img14.webp"]};
 const pr=p=>p.price?rs(p.price):"Price coming soon";
-const P=[{id:"KS-001",k:"girl",s:"Height 10 cm · Width 7.5 cm",name:"Flower Crown Shh Girl",price:695,d:"Flower crown, side braid and a finger to her lips. The top is open for a small plant or pens."},
-{id:"KS-002",k:"tray",s:"Height 2.2 cm · Width 13 cm",name:"Heart Bead Tray",price:595,d:"A heart-shaped tray with a rim of round beads."},
-{id:"KS-003",k:"set",s:"Height 11.5 cm · Width 13 cm",name:"Shh Girl with Heart Tray",price:895,d:"The flower crown girl together with the heart bead tray."},
-{id:"KS-004",k:"buddha",s:"Height 13.5 cm · Width 8 cm",name:"Meditating Buddha Statue",price:895,d:"A seated Buddha in meditation on a lotus base."},
-{id:"KS-005",k:"lady",s:"Height 10.5 cm · Width 4 cm",name:"Our Lady of Guadalupe Statue",price:895,d:"Our Lady in prayer before a sunburst, with an angel at her feet."},
-{id:"KS-006",k:"pot",s:"Height 6.5 cm · Width 8 cm",name:"Dimple Planter Pot",price:595,d:"A round pot with a dimpled surface. Plants shown are not included."},
-{id:"KS-007",k:"potset",s:"Height 7.8 cm · Width 13 cm",name:"Dimple Pot with Bead Tray",price:795,d:"The dimpled pot on a round bead tray. Plants shown are not included."},
-{id:"KS-008",k:"geo",s:"Height 6.5 cm · Width 8 cm",name:"Faceted Planter Pot",price:595,d:"A geometric pot with clean, flat facets."},
-{id:"KS-009",k:"geoset",s:"Height 7.8 cm · Width 13 cm",name:"Faceted Pot with Bead Tray",price:795,d:"The faceted pot together with a bead tray."}];
+const P=[{id:"KS-001",dc:150,k:"girl",s:"Height 10 cm · Width 7.5 cm",name:"Flower Crown Shh Girl",price:695,d:"Flower crown, side braid and a finger to her lips. The top is open for a small plant or pens."},
+{id:"KS-002",dc:180,k:"tray",s:"Height 2.2 cm · Width 13 cm",name:"Heart Bead Tray",price:595,d:"A heart-shaped tray with a rim of round beads."},
+{id:"KS-003",dc:135,k:"set",s:"Height 11.5 cm · Width 13 cm",name:"Shh Girl with Heart Tray",price:895,d:"The flower crown girl together with the heart bead tray."},
+{id:"KS-004",dc:150,k:"buddha",s:"Height 13.5 cm · Width 8 cm",name:"Meditating Buddha Statue",price:895,d:"A seated Buddha in meditation on a lotus base."},
+{id:"KS-005",dc:150,k:"lady",s:"Height 10.5 cm · Width 4 cm",name:"Our Lady of Guadalupe Statue",price:895,d:"Our Lady in prayer before a sunburst, with an angel at her feet."},
+{id:"KS-006",dc:180,k:"pot",s:"Height 6.5 cm · Width 8 cm",name:"Dimple Planter Pot",price:595,d:"A round pot with a dimpled surface. Plants shown are not included."},
+{id:"KS-007",dc:150,k:"potset",s:"Height 7.8 cm · Width 13 cm",name:"Dimple Pot with Bead Tray",price:795,d:"The dimpled pot on a round bead tray. Plants shown are not included."},
+{id:"KS-008",dc:180,k:"geo",s:"Height 6.5 cm · Width 8 cm",name:"Faceted Planter Pot",price:595,d:"A geometric pot with clean, flat facets."},
+{id:"KS-009",dc:150,k:"geoset",s:"Height 7.8 cm · Width 13 cm",name:"Faceted Pot with Bead Tray",price:795,d:"The faceted pot together with a bead tray."}];
 const q=P.map(()=>0),$=id=>document.getElementById(id),rs=n=>"Rs. "+n.toLocaleString("en-LK");
 const step=i=>`<button data-i="${i}" data-d="-1" aria-label="Fewer">−</button><b data-q="${i}">${q[i]}</b><button data-i="${i}" data-d="1" aria-label="More">+</button>`;
-$("shop").innerHTML=P.map((p,i)=>`<article><button class="pic" data-open="${i}" aria-label="Details of ${p.name}"><img data-k="${p.k}" alt="${p.name}"></button><h3>${p.name}</h3><p class="price">${pr(p)}</p><p class="dl">Delivery charge <s>Rs. 450</s></p><small>Select item</small><div class="qty">${step(i)}</div></article>`).join("");
+$("shop").innerHTML=P.map((p,i)=>`<article><button class="pic" data-open="${i}" aria-label="Details of ${p.name}"><img data-k="${p.k}" alt="${p.name}"></button><h3>${p.name}</h3><p class="price">${pr(p)}</p><p class="dl">Delivery <s>Rs. 450</s> <b>Rs. ${p.dc}</b></p><small>Select item</small><div class="qty">${step(i)}</div></article>`).join("");
 let text="";
-function sum(){const n=q.reduce((a,b)=>a+b,0),s=P.reduce((a,p,i)=>a+p.price*q[i],0),off=n>=4?Math.round(s*.1):0;
-$("total").textContent=s?rs(s-off):n?"To be confirmed":"Rs. 0";$("offer").hidden=!n;$("por").hidden=!P.some((p,i)=>q[i]&&!p.price);$("disc").textContent=off?"10% discount: − "+rs(off):"";
-text="NEW ORDER - Known Seller\n"+P.map((p,i)=>q[i]?`${p.id} ${p.name} x ${q[i]} = ${p.price?rs(p.price*q[i]):"price to be confirmed"}\n`:"").join("")+(s?`Items total: ${rs(s)}\nDiscount: ${rs(off)}\nDelivery charge: Rs. 0\nService charge: to be confirmed\nTOTAL (before service charge): ${rs(s-off)}\n\nConfirm my order.`:"Delivery charge: Rs. 0\nService charge: to be confirmed\nTOTAL: to be confirmed\n\nConfirm my order.");
+function sum(){const n=q.reduce((a,b)=>a+b,0),s=P.reduce((a,p,i)=>a+p.price*q[i],0),off=n>=4?Math.round(s*.1):0,dv=P.reduce((a,p,i)=>a+p.dc*q[i],0);$("offer").innerHTML=`Delivery <s>${rs(450*n)}</s> <b>${rs(dv)}</b>`;
+$("total").textContent=s?rs(s-off+dv):n?"To be confirmed":"Rs. 0";$("offer").hidden=!n;$("por").hidden=!P.some((p,i)=>q[i]&&!p.price);$("disc").textContent=off?"10% discount: − "+rs(off):"";
+text="NEW ORDER - Known Seller\n"+P.map((p,i)=>q[i]?`${p.id} ${p.name} x ${q[i]} = ${p.price?rs(p.price*q[i]):"price to be confirmed"}\n`:"").join("")+(s?`Items total: ${rs(s)}\nDiscount: ${rs(off)}\nDelivery charge: ${rs(dv)}\nService charge: to be confirmed\nTOTAL (before service charge): ${rs(s-off+dv)}\n\nConfirm my order.`:`Delivery charge: ${rs(dv)}\nService charge: to be confirmed\nTOTAL: to be confirmed\n\nConfirm my order.`);
 if(WHATSAPP&&n)$("send").href="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(text);else $("send").removeAttribute("href");}
 function show(src){const c=$("det").querySelector("canvas");c.hidden=!!src;$("dimg").hidden=!src;if(src)$("dimg").src=src}
 function gal(p){const a=(p.k==="girl"?[""]:[]).concat(PH[p.k]);$("th").innerHTML=a.map(x=>x?`<button data-src="${x}" aria-label="Photo"><img src="${x}" alt=""></button>`:'<button data-src="">360°</button>').join("");show(a[0])}
 $("order").addEventListener("click",e=>{const o=e.target.closest("[data-open]"),b=e.target.closest("[data-d]");
-if(o){const i=+o.dataset.open,p=P[i];$("det").hidden=false;$("det").scrollTop=0;$("dn").textContent=p.name;$("did").textContent="Item "+p.id;$("dd").textContent=p.d;$("dp").textContent=pr(p);$("dsz").textContent=p.s;gal(p);$("dq").innerHTML=step(i)}
+if(o){const i=+o.dataset.open,p=P[i];$("det").hidden=false;$("det").scrollTop=0;$("dn").textContent=p.name;$("did").textContent="Item "+p.id;$("dd").textContent=p.d;$("dp").textContent=pr(p);$("det").querySelector(".dl").innerHTML=`Delivery <s>Rs. 450</s> <b>Rs. ${p.dc}</b>`;$("dsz").textContent=p.s;gal(p);$("dq").innerHTML=step(i)}
 const th=e.target.closest("[data-src]");if(th)show(th.dataset.src);if(e.target.id==="detx")$("det").hidden=true;
 if(b){const i=+b.dataset.i;q[i]=Math.max(0,q[i]+ +b.dataset.d);document.querySelectorAll(`[data-q="${i}"]`).forEach(n=>n.textContent=q[i]);$("msg").textContent="";sum()}});
 $("send").onclick=()=>{if(!q.some(Boolean))$("msg").textContent="Select at least one item first.";else if(!WHATSAPP)$("msg").textContent="Ordering is not open yet: the shop’s WhatsApp number has not been added."};
@@ -55,7 +55,7 @@ let a=((v.a+(v.hero?sy*.25:0))%360+360)%360;a=a+((a>180?360:0)-a)*st;a%=360;
 let i=V.length-1;while(V[i][0]>a)i--;const j=(i+1)%V.length,from=V[i][0],to=j?V[j][0]:360,p=(a-from)/(to-from),t=ease(cl((p-.3)/.4));if(v.hero)window.heroA=(i+p)/V.length*Math.PI*2;v.span=to-from;
 const k=v.hero&&!still?cl(1-(performance.now()-t0-3300)/1800):0,z=1+2*k*k,bottom=875-175*st;
 o.clearRect(0,0,900,900);o.globalCompositeOperation="lighter";o.save();o.translate(450+5*st,bottom);o.scale((1-.2*st)*(1-.1*Math.sin(Math.PI*t)),1-.2*st);o.translate(-450,-875);if(!still)o.transform(1,0,(p-.5)*.025,1,(p-.5)*-22,0);
-for(const [n,al] of [[i,1-t],[j,t]])if(al>0&&imgs[n].complete){o.globalAlpha=al;o.drawImage(warp(imgs[n],n===i?-.2*p:.2*(1-p)),50,0)}
+if(window.model3d){o.globalAlpha=1;o.drawImage(model3d(a),50,0,800,900);if(v.hero)window.heroA=a*Math.PI/180}else for(const [n,al] of [[i,1-t],[j,t]])if(al>0&&imgs[n].complete){o.globalAlpha=al;o.drawImage(warp(imgs[n],n===i?-.2*p:.2*(1-p)),50,0)}
 o.restore();o.globalAlpha=1;
 if(q>0&&tray.complete){o.globalCompositeOperation="destination-over";o.save();o.translate(450,630+90*(1-st));o.scale(.35+.65*st,(.35+.65*st)*.8);o.rotate((1-st)*Math.PI*2);o.globalAlpha=cl(q*3);o.drawImage(tray,-403,-316,807,632);o.restore();o.globalAlpha=1}
 x.clearRect(0,0,900,900);x.save();x.translate(450,450);x.scale(z,z);x.translate(-450,-450);x.globalCompositeOperation="lighter";
